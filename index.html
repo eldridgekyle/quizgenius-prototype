@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <title>QuizGenius — Independent Learning</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{--ink:#20243a;--muted:#727991;--line:#e7e9f2;--paper:#fff;--wash:#f5f7ff;--brand:#6658df;--brand-dark:#5143c3;--mint:#dff6ed;--lav:#eeeaff}
+    *{box-sizing:border-box} body{margin:0;background:var(--wash);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav-wrap{min-height:70px;display:flex;align-items:center;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:750;font-size:1.15rem;text-decoration:none;white-space:nowrap}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--brand);color:white;display:grid;place-items:center;font-weight:800}
+    .tabs{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{border:0;background:transparent;color:#697087;border-radius:9px;padding:9px 12px;white-space:nowrap;font-size:.9rem;font-weight:600}.tab:hover,.tab.active{background:#f0eeff;color:var(--brand-dark)}
+    .login-btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 13px;color:var(--ink);font-weight:650;white-space:nowrap}.content{max-width:1120px;margin:0 auto;padding:34px 22px 56px}.eyebrow{text-transform:uppercase;letter-spacing:.11em;font-size:.72rem;font-weight:750;color:var(--brand)}
+    h1,h2,h3{letter-spacing:-.035em}h1{font-size:clamp(1.8rem,4vw,2.55rem);font-weight:760;line-height:1.12}h2{font-size:1.5rem;font-weight:740}p{color:var(--muted)}.subhead{max-width:650px;font-size:1.02rem;line-height:1.7;margin:12px 0 0}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(35,41,79,.045)}.panel-pad{padding:25px}.form-label{font-weight:650;font-size:.9rem}.form-control,.form-select{border-color:#dfe2ed;border-radius:10px;padding:11px 13px}.form-control:focus,.form-select:focus{border-color:#978ef0;box-shadow:0 0 0 .2rem rgba(102,88,223,.12)}textarea.form-control{min-height:220px;resize:vertical;line-height:1.6}
+    .btn-brand{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:11px 17px;font-weight:700}.btn-brand:hover{background:var(--brand-dark);color:#fff}.btn-soft{background:#f0eeff;color:var(--brand-dark);border:0;border-radius:9px;font-weight:650}.btn-soft:hover{background:#e7e3ff;color:var(--brand-dark)}.mini-note{font-size:.8rem;color:var(--muted)}
+    .feature-box{height:100%;padding:24px;background:linear-gradient(145deg,#6658df,#8175eb);border-radius:18px;color:white;position:relative;overflow:hidden}.feature-box:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(255,255,255,.17);border-radius:50%;right:-50px;bottom:-80px;box-shadow:0 0 0 24px rgba(255,255,255,.055),0 0 0 48px rgba(255,255,255,.04)}.feature-box h2{max-width:280px;font-size:1.65rem}.feature-box p{color:#eeecff;line-height:1.65}.feature-step{display:flex;gap:11px;align-items:center;margin-top:19px;color:#f4f2ff;font-size:.9rem}.step-dot{height:26px;width:26px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.2);font-size:.78rem;font-weight:750}
+    .question-choice{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.15s}.question-choice:hover{border-color:#aaa2f2;background:#fbfaff}.question-choice.selected{border-color:var(--brand);background:#f4f2ff}.question-choice input{accent-color:var(--brand);margin-top:5px}.choice-letter{height:27px;min-width:27px;border-radius:8px;background:#f0f1f7;display:grid;place-items:center;font-size:.8rem;font-weight:750;color:#626a80}.question-choice.selected .choice-letter{background:var(--brand);color:white}.progress{height:8px;background:#edecf5}.progress-bar{background:var(--brand)}
+    .badge-topic{display:inline-block;background:#f0eeff;color:#5d51c8;font-size:.75rem;font-weight:700;border-radius:99px;padding:6px 10px;margin:3px 4px 3px 0}.score-circle{width:104px;height:104px;display:grid;place-items:center;border-radius:50%;background:var(--mint);color:#16845c;font-size:1.75rem;font-weight:800}.answer-item{border-top:1px solid var(--line);padding:18px 0}.answer-item:first-child{border-top:0}.table>:not(caption)>*>*{padding:13px 12px;vertical-align:middle}.table thead th{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:#777e94;background:#fafaff;white-space:nowrap}.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#23ad79;margin-right:7px}.status-pill{background:#e3f7ee;color:#16845c;padding:5px 9px;border-radius:99px;font-size:.77rem;font-weight:700}.empty{text-align:center;padding:45px 20px;color:var(--muted)}.empty-mark{width:48px;height:48px;border-radius:15px;background:#f0eeff;color:var(--brand);display:grid;place-items:center;font-size:1.25rem;margin:0 auto 14px}.footer{border-top:1px solid var(--line);color:#858ba0;padding:18px 22px;text-align:center;font-size:.8rem}
+    @media(max-width:760px){.nav-wrap{gap:12px;min-height:62px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.tabs{order:3;width:100%;padding-bottom:2px}.login-btn{margin-left:auto}.content{padding:26px 15px 42px}.panel-pad{padding:19px}.feature-box{min-height:260px}textarea.form-control{min-height:170px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container-fluid px-lg-5">
+      <div class="nav-wrap">
+        <a class="brand" href="#" aria-label="QuizGenius home"><span class="brand-mark">Q</span>QuizGenius</a>
+        <nav class="tabs" aria-label="Main navigation">
+          <button class="tab active" data-view="dashboard">Dashboard</button>
+          <button class="tab" data-view="quiz">Take Quiz</button>
+          <button class="tab" data-view="report">Weak-Topic Analytics</button>
+          <button class="tab" data-view="history">History</button>
+          <button class="tab" data-view="admin">Admin Panel</button>
+        </nav>
+        <button class="login-btn" data-bs-toggle="modal" data-bs-target="#accountModal" id="accountButton">Demo Login / Register</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="view" id="view-dashboard">
+      <div class="eyebrow mb-2">Study smarter, one topic at a time</div>
+      <h1>Turn your notes into a<br class="d-none d-sm-block"> quick self-check.</h1>
+      <p class="subhead mb-4">Paste a lesson, choose your quiz settings, and see which concepts deserve another look.</p>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-8">
+          <div class="panel panel-pad h-100">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <div><h2 class="mb-1">Create a quiz</h2><div class="mini-note">Your notes stay in this browser demo.</div></div>
+              <button class="btn btn-soft btn-sm px-3" id="sampleButton">Load sample notes</button>
+            </div>
+            <form id="generatorForm">
+              <label class="form-label" for="studyTitle">Study topic / title</label>
+              <input class="form-control mb-3" id="studyTitle" placeholder="e.g. Database Normalization & PDO" required>
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <label class="form-label mb-0" for="studyNotes">Study notes</label>
+                <label class="mini-note text-primary" style="cursor:pointer" for="notesFile">Upload .TXT</label>
+                <input class="d-none" type="file" id="notesFile" accept=".txt,text/plain">
+              </div>
+              <textarea class="form-control mb-3" id="studyNotes" placeholder="Paste your notes here..." required></textarea>
+              <div class="row g-3 align-items-end">
+                <div class="col-sm-4"><label class="form-label" for="itemCount">Number of items</label><select class="form-select" id="itemCount"><option>5</option><option>10</option><option>15</option></select></div>
+                <div class="col-sm-4"><label class="form-label" for="difficulty">Difficulty</label><select class="form-select" id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+                <div class="col-sm-4"><button class="btn btn-brand w-100" id="generateButton" type="submit">Generate Quiz <span aria-hidden="true">→</span></button></div>
+              </div>
+              <div class="mini-note mt-2">Presentation demo includes 5 sample questions; the item selector is shown for the proposed design.</div>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="feature-box">
+            <div class="eyebrow" style="color:#e1dcff">How it works</div>
+            <h2 class="mt-2">A small step toward stronger learning.</h2>
+            <div class="feature-step"><span class="step-dot">1</span> Add your class notes</div>
+            <div class="feature-step"><span class="step-dot">2</span> Answer a short quiz</div>
+            <div class="feature-step"><span class="step-dot">3</span> Review topics to revisit</div>
+            <div class="small mt-4" style="color:#e5e2ff">University of Cebu · CC-RESCOM Group A</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view d-none" id="view-quiz">
+      <div class="eyebrow mb-2">Self-evaluation</div><h1 class="mb-2">Take your quiz</h1><p class="subhead mb-4" id="quizTitle">Review the question and select one answer.</p>
+      <div class="panel panel-pad" id="quizPanel">
+        <div id="quizEmpty" class="empty"><div class="empty-mark">✦</div><h2 class="h5">Your quiz is ready when you are</h2><p class="mb-3">Add study notes on the dashboard, then generate a quiz to begin.</p><button class="btn btn-brand" data-go="dashboard">Go to Dashboard</button></div>
+        <div id="quizContent" class="d-none">
+          <div class="d-flex justify-content-between align-items-center gap-3 mb-2"><span class="fw-semibold" id="questionMeta"></span><span class="small text-secondary" id="difficultyMeta"></span></div>
+          <div class="progress mb-4" role="progressbar" aria-label="Quiz progress"><div class="progress-bar" id="progressBar" style="width:20%"></div></div>
+          <span class="badge-topic mb-3" id="topicLabel"></span><h2 class="h4 mt-2 mb-4" id="questionPrompt"></h2>
+          <div class="d-grid gap-2" id="choiceList"></div>
+          <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top"><button class="btn btn-outline-secondary" id="previousButton">← Previous</button><div class="d-flex gap-2"><button class="btn btn-outline-secondary" id="nextButton">Next →</button><button class="btn btn-brand" id="submitButton">Submit Quiz</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view d-none" id="view-report">
+      <div class="eyebrow mb-2">Your learning snapshot</div><h1 class="mb-2">Quiz results</h1><p class="subhead mb-4" id="reportTitle">Review your score and the concepts to revisit.</p>
+      <div id="reportEmpty" class="panel empty"><div class="empty-mark">◎</div><h2 class="h5">No results yet</h2><p>Complete a quiz to see your score and weak topics.</p><button class="btn btn-brand" data-go="dashboard">Create a quiz</button></div>
+      <div id="reportContent" class="d-none">
+        <div class="panel panel-pad mb-4"><div class="row align-items-center g-3"><div class="col-auto"><div class="score-circle" id="scoreCircle">0%</div></div><div class="col"><div class="eyebrow">Quiz score</div><h2 class="mb-1" id="scoreText">0 of 5 correct</h2><div class="text-secondary" id="scoreCaption"></div></div></div></div>
+        <div class="row g-4"><div class="col-lg-4"><div class="panel panel-pad h-100"><h2 class="h5">Areas to review</h2><p class="small">Topics you missed are grouped here.</p><div id="weakTopics"></div><button class="btn btn-brand w-100 mt-3" id="retakeButton">Retake Weak Topics</button></div></div><div class="col-lg-8"><div class="panel panel-pad"><h2 class="h5 mb-3">Answer key</h2><div id="answerKey"></div></div></div></div>
+      </div>
+    </section>
+
+    <section class="view d-none" id="view-history">
+      <div class="eyebrow mb-2">Progress over time</div><h1 class="mb-2">Attempt history</h1><p class="subhead mb-4">A quick record of recent self-checks on this device.</p>
+      <div class="panel overflow-hidden"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Date</th><th>Title</th><th>Score</th><th>Percent</th><th>Weak topics</th></tr></thead><tbody id="historyRows"></tbody></table></div><div id="historyEmpty" class="empty d-none"><div class="empty-mark">↗</div><h2 class="h5">Your attempts will show here</h2><p>Take a quiz to start building your history.</p></div></div>
+    </section>
+
+    <section class="view d-none" id="view-admin">
+      <div class="eyebrow mb-2">Prototype overview</div><h1 class="mb-2">Admin panel</h1><p class="subhead mb-4">Sample evaluator accounts and simulated quiz-generation activity.</p>
+      <div class="row g-4"><div class="col-lg-6"><div class="panel overflow-hidden h-100"><div class="panel-pad pb-2"><h2 class="h5 mb-1">Evaluators</h2><p class="small">Sample BSIT students and faculty</p></div><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead><tbody><tr><td>Andrea Santos</td><td>BSIT Student</td><td><span class="status-pill">Active</span></td></tr><tr><td>Marco Reyes</td><td>BSIT Student</td><td><span class="status-pill">Active</span></td></tr><tr><td>Prof. Liza Cruz</td><td>Faculty Evaluator</td><td><span class="status-pill">Active</span></td></tr></tbody></table></div></div></div>
+      <div class="col-lg-6"><div class="panel overflow-hidden h-100"><div class="panel-pad pb-2"><h2 class="h5 mb-1">AI response log</h2><p class="small">Simulated prototype activity · no API key used</p></div><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Event</th><th>Latency</th><th>Status</th></tr></thead><tbody id="logRows"></tbody></table></div></div></div></div>
+    </section>
+  </main>
+  <footer class="footer">QuizGenius · An AI-Driven Self-Evaluation Tool to Enhance Independent Learning<br>University of Cebu — CC-RESCOM Group A</footer>
+
+  <div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 rounded-4"><div class="modal-header border-0 px-4 pt-4"><div><div class="eyebrow">QuizGenius demo</div><h2 class="modal-title h4 mt-1" id="accountTitle">Welcome back</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body px-4 pb-4"><p class="small">Sign in or register to preview the learner flow. This demo does not create an account.</p><div class="btn-group w-100 mb-3" role="group"><button class="btn btn-soft" id="loginMode">Login</button><button class="btn btn-outline-secondary" id="registerMode">Register</button></div><form id="accountForm"><div class="mb-3 d-none" id="nameField"><label class="form-label" for="accountName">Name</label><input class="form-control" id="accountName" placeholder="Your name"></div><div class="mb-3"><label class="form-label" for="accountEmail">Email</label><input class="form-control" id="accountEmail" type="email" placeholder="student@uc.edu.ph" required></div><div class="mb-3"><label class="form-label" for="accountPassword">Password</label><input class="form-control" id="accountPassword" type="password" placeholder="••••••••" required></div><button class="btn btn-brand w-100" id="accountSubmit">Continue as demo user</button><div class="mini-note text-center mt-3">Presentation-only sign in. No credentials are saved.</div></form></div></div></div></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast border-0" role="status"><div class="toast-body" id="toastMessage">Done</div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const questions = [
+      {topic:"Database Normalization · 3NF",prompt:"Which condition must a relation meet to be in Third Normal Form (3NF)?",options:["It has no duplicate rows.","It is in 2NF and has no transitive dependency on a key.","Every table contains exactly one column.","All values are stored as text."],answer:1,explanation:"3NF builds on 2NF and removes transitive dependencies, so non-key attributes depend on the key, the whole key, and nothing but the key."},
+      {topic:"PHP · PDO Prepared Statements",prompt:"Why should a PHP application use a PDO prepared statement for user input?",options:["It automatically encrypts the database.","It separates SQL structure from values to help prevent SQL injection.","It makes every query run without a database connection.","It removes the need to validate input."],answer:1,explanation:"Prepared statements bind data separately from SQL commands, reducing the risk that user input is interpreted as executable SQL."},
+      {topic:"Security · Bcrypt Hashing",prompt:"What is a key benefit of bcrypt when storing passwords?",options:["It is a one-way, salted hash designed to make guessing more costly.","It lets the app recover the original password later.","It stores passwords in a smaller database column.","It replaces the need for HTTPS."],answer:0,explanation:"Bcrypt is a slow password-hashing function that uses a salt. Passwords should be verified against the hash, never decrypted."},
+      {topic:"Data Privacy · RA 10173",prompt:"Under the Philippine Data Privacy Act (RA 10173), which is a sound practice when collecting student data?",options:["Collect any information that might be useful someday.","Tell students why data is collected and limit collection to that purpose.","Share records publicly if names are removed.","Keep personal data forever for convenience."],answer:1,explanation:"Transparency, legitimate purpose, and proportionality are core principles. Collect only what is needed and explain how it will be used."},
+      {topic:"Learning Skills · Self-Regulated Learning",prompt:"Which action best demonstrates self-regulated learning?",options:["Reread a chapter without checking understanding.","Set a study goal, monitor progress, and adjust strategy after a quiz.","Wait for an instructor to identify every gap.","Study only the topics already mastered."],answer:1,explanation:"Self-regulated learners set goals, monitor their understanding, and change strategies based on feedback."}
+    ];
+    const sampleNotes = "Database normalization organizes data to reduce duplication and improve consistency. Third Normal Form (3NF) requires a table to be in 2NF and have no transitive dependencies. In PHP, PDO prepared statements bind user values separately from SQL commands to help prevent SQL injection. Bcrypt is a salted, one-way password hash designed to slow guessing. RA 10173 requires transparency, legitimate purpose, and proportionality in handling personal information. Self-regulated learning uses goals, self-monitoring, and reflection to guide study.";
+    let activeQuestions = [], currentQuestion = 0, answers = {}, activeTitle = "", activeDifficulty = "Medium", lastResult = null, retakeQuestions = null, accountMode = "login";
+    const get = id => document.getElementById(id);
+    let history = []; try { history = JSON.parse(localStorage.getItem("quizgenius-history") || "[]"); } catch (_) { history = []; }
+    if (!history.length) history = [
+      {date:new Date(Date.now()-86400000).toISOString(),title:"Database Normalization & PDO",score:4,total:5,percent:80,weak:["Security · Bcrypt Hashing"]},
+      {date:new Date(Date.now()-3*86400000).toISOString(),title:"Independent Learning Check-in",score:3,total:5,percent:60,weak:["Data Privacy · RA 10173","Learning Skills · Self-Regulated Learning"]}
+    ];
+    let logs = [{event:"Prototype ready",latency:"—",status:"Demo"}];
+
+    function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.add("d-none"));get("view-"+name).classList.remove("d-none");document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="history")renderHistory();if(name==="admin")renderLogs();window.scrollTo({top:0,behavior:"smooth"});}
+    document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+    document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));
+    function toast(message){get("toastMessage").textContent=message;bootstrap.Toast.getOrCreateInstance(get("appToast"),{delay:2500}).show();}
+    get("sampleButton").addEventListener("click",()=>{get("studyTitle").value="Database Normalization & PDO";get("studyNotes").value=sampleNotes;toast("Sample notes loaded.");});
+    get("notesFile").addEventListener("change",event=>{const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{get("studyNotes").value=String(reader.result||"");if(!get("studyTitle").value)get("studyTitle").value=file.name.slice(0,file.name.toLowerCase().endsWith(".txt")? -4:undefined));toast("Text file loaded.");};reader.readAsText(file);});
+
+    get("generatorForm").addEventListener("submit",event=>{event.preventDefault();const title=get("studyTitle").value.trim(),notes=get("studyNotes").value.trim();if(!title||!notes){toast("Add a title and study notes first.");return;}activeTitle=title;activeDifficulty=get("difficulty").value;activeQuestions=questions.slice();retakeQuestions=null;answers={};currentQuestion=0;const button=get("generateButton");button.disabled=true;button.textContent="Preparing quiz…";setTimeout(()=>{button.disabled=false;button.innerHTML='Generate Quiz <span aria-hidden="true">→</span>';const latency=(650+Math.floor(Math.random()*500))+" ms";logs.unshift({event:"Quiz generated",latency,status:"Simulated"});logs=logs.slice(0,5);renderQuiz();showView("quiz");toast("Your sample quiz is ready.");},700);});
+
+    function renderQuiz(){const has=activeQuestions.length>0;get("quizEmpty").classList.toggle("d-none",has);get("quizContent").classList.toggle("d-none",!has);if(!has)return;const q=activeQuestions[currentQuestion];get("quizTitle").textContent=activeTitle;get("questionMeta").textContent=`Question ${currentQuestion+1} of ${activeQuestions.length}`;get("difficultyMeta").textContent=`Difficulty: ${activeDifficulty}`;get("progressBar").style.width=`${((currentQuestion+1)/activeQuestions.length)*100}%`;get("topicLabel").textContent=q.topic;get("questionPrompt").textContent=q.prompt;get("choiceList").innerHTML="";q.options.forEach((option,index)=>{const label=document.createElement("label");label.className="question-choice"+(answers[currentQuestion]===index?" selected":"");label.innerHTML=`<input type="radio" name="answer" ${answers[currentQuestion]===index?"checked":""}><span class="choice-letter">${"ABCD"[index]}</span><span>${option}</span>`;label.addEventListener("click",()=>{answers[currentQuestion]=index;renderQuiz();});get("choiceList").appendChild(label);});get("previousButton").disabled=currentQuestion===0;get("nextButton").classList.toggle("d-none",currentQuestion===activeQuestions.length-1);get("submitButton").classList.toggle("d-none",currentQuestion!==activeQuestions.length-1);}
+    get("previousButton").addEventListener("click",()=>{if(currentQuestion>0){currentQuestion--;renderQuiz();}});get("nextButton").addEventListener("click",()=>{if(currentQuestion<activeQuestions.length-1){currentQuestion++;renderQuiz();}});
+    get("submitButton").addEventListener("click",()=>{const missed=[];let score=0;activeQuestions.forEach((q,i)=>{if(answers[i]===q.answer)score++;else missed.push({question:q,index:i});});const weak=[...new Set(missed.map(item=>item.question.topic))];lastResult={title:activeTitle,difficulty:activeDifficulty,questions:activeQuestions.slice(),answers:{...answers},score,weak,missed};const attempt={date:new Date().toISOString(),title:activeTitle,score,total:activeQuestions.length,percent:Math.round(score/activeQuestions.length*100),weak};history.unshift(attempt);history=history.slice(0,20);try{localStorage.setItem("quizgenius-history",JSON.stringify(history));}catch(_){}renderReport();showView("report");});
+
+    function renderReport(){const result=lastResult;const has=!!result;get("reportEmpty").classList.toggle("d-none",has);get("reportContent").classList.toggle("d-none",!has);if(!has)return;get("reportTitle").textContent=result.title;const pct=Math.round(result.score/result.questions.length*100);get("scoreCircle").textContent=pct+"%";get("scoreText").textContent=`${result.score} of ${result.questions.length} correct`;get("scoreCaption").textContent=pct>=80?"Great work — keep building on what you know.":"Use the answer notes below to guide your next review.";get("weakTopics").innerHTML=result.weak.length?result.weak.map(topic=>`<span class="badge-topic">${topic}</span>`).join(""):"<span class='text-success fw-semibold'>No missed topics — excellent work!</span>";const retake=get("retakeButton");retake.disabled=!result.missed.length;retake.textContent=result.missed.length?"Retake Weak Topics":"All caught up!";get("answerKey").innerHTML=result.questions.map((q,i)=>{const picked=result.answers[i];const ok=picked===q.answer;return `<div class="answer-item"><div class="d-flex justify-content-between gap-2"><span class="badge-topic">${q.topic}</span><span class="small fw-semibold ${ok?"text-success":"text-danger"}">${ok?"Correct":"Review"}</span></div><div class="fw-semibold mt-2">${i+1}. ${q.prompt}</div><div class="small mt-2">Correct answer: <strong>${"ABCD"[q.answer]}. ${q.options[q.answer]}</strong></div>${picked===undefined?"<div class='small text-secondary'>Your answer: Not answered</div>":`<div class="small text-secondary">Your answer: ${"ABCD"[picked]}. ${q.options[picked]}</div>`}<div class="small text-secondary mt-2">${q.explanation}</div></div>`;}).join("");}
+    get("retakeButton").addEventListener("click",()=>{if(!lastResult?.missed.length)return;activeQuestions=lastResult.missed.map(item=>item.question);activeTitle=lastResult.title+" · Weak Topics";activeDifficulty=lastResult.difficulty;answers={};currentQuestion=0;renderQuiz();showView("quiz");});
+
+    function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+    function renderHistory(){const rows=get("historyRows");rows.innerHTML="";get("historyEmpty").classList.toggle("d-none",history.length>0);history.forEach(attempt=>{const row=document.createElement("tr");const date=new Date(attempt.date);const weak=attempt.weak?.length?attempt.weak.map(topic=>`<span class="badge-topic">${escapeHtml(topic)}</span>`).join(""):"<span class='text-success small'>None</span>";row.innerHTML=`<td>${date.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})}</td><td class="fw-semibold">${escapeHtml(attempt.title)}</td><td>${attempt.score} / ${attempt.total}</td><td><span class="status-pill">${attempt.percent}%</span></td><td>${weak}</td>`;rows.appendChild(row);});}
+    function renderLogs(){get("logRows").innerHTML=logs.map(item=>`<tr><td>${escapeHtml(item.event)}</td><td>${escapeHtml(item.latency)}</td><td><span class="status-dot"></span>${escapeHtml(item.status)}</td></tr>`).join("");}
+
+    function setAccountMode(mode){accountMode=mode;const registering=mode==="register";get("nameField").classList.toggle("d-none",!registering);get("accountName").required=registering;get("accountTitle").textContent=registering?"Create a demo profile":"Welcome back";get("accountSubmit").textContent=registering?"Register demo profile":"Continue as demo user";get("loginMode").className=registering?"btn btn-outline-secondary":"btn btn-soft";get("registerMode").className=registering?"btn btn-soft":"btn btn-outline-secondary";}
+    get("loginMode").addEventListener("click",()=>setAccountMode("login"));get("registerMode").addEventListener("click",()=>setAccountMode("register"));get("accountForm").addEventListener("submit",event=>{event.preventDefault();const name=accountMode==="register"?get("accountName").value.trim():get("accountEmail").value.split("@")[0];get("accountButton").textContent=name?name.split(/[ ._-]/)[0]:"Demo Student";bootstrap.Modal.getOrCreateInstance(get("accountModal")).hide();toast("Demo session started.");});
+    renderHistory();renderLogs();
+  </script>
+</body>
+</html>
