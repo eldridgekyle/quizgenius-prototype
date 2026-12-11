@@ -17,3 +17,7 @@ Open `index.html` in a browser, or publish the repository with GitHub Pages. No 
 4. Retake only missed questions, then view attempt history or the sample admin panel.
 
 The quiz-generation delay, login/register flow, evaluator list, and API status log are simulated for presentation. Attempts are saved in the browser's local storage. The item-count selector is included in the proposed interface; this compact demo bank contains five questions.
+
+## Figma screen export
+
+Open `figma-export.html` to view all six labeled presentation screens stacked on one page. The screen frames are always visible and can be captured or imported one at a time.
